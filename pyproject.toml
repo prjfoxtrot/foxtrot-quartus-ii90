@@ -1,0 +1,65 @@
+# pyproject.toml — foxtrot‑quartus‑ii90
+# ================================================================
+# Quartus II 9.0 back‑end for Foxtrot’s bit‑gen framework
+# ================================================================
+
+[project]
+name            = "foxtrot-quartus-ii90"
+version         = "0.1.0"
+description     = "Foxtrot plug‑in for Quartus II 9.0."
+readme          = "README.md"
+requires-python = ">=3.9"
+license         = {text = "Apache-2.0"}
+authors         = [{name = "Foxtrot Team", email = "prjfoxtrot@outlook.com"}]
+keywords        = ["foxtrot", "quartus", "fpga", "eda", "plugin"]
+
+# ──────────────── runtime deps ────────────────
+dependencies = ["foxtrot-core>=0.1.0"]
+
+# ──────────────── extras / dev env ────────────────
+[project.optional-dependencies]
+dev = [
+  "ruff",
+  "black",
+  "pytest"
+]
+
+# ──────────────── links ────────────────
+[project.urls]
+Homepage = "https://github.com/prjfoxtrot/foxtrot-quartus-ii90"
+Source   = "https://github.com/prjfoxtrot/foxtrot-quartus-ii90"
+Issues   = "https://github.com/prjfoxtrot/foxtrot-quartus-ii90/issues"
+
+# ──────────────── Foxtrot plug‑in entry‑point ────────────────
+[project.entry-points."foxtrot.plugins"]
+quartus_ii90 = "foxtrot_quartus_ii90.eda_plugin:QuartusPlugin"
+
+# ================================================================
+# Build backend – Hatchling (PEP 621‑native)
+# ================================================================
+[build-system]
+requires      = ["hatchling>=1.22"]
+build-backend = "hatchling.build"
+
+# Tell Hatchling we are using a src/ layout
+[tool.hatch.build]
+include = ["src/**"]
+
+# ---------------------------------------------------------------
+# Package the code + TCL helpers in both wheel and sdist
+# ---------------------------------------------------------------
+[tool.hatch.build.targets.wheel]
+packages = ["src/foxtrot_quartus_ii90"]
+include  = ["src/foxtrot_quartus_ii90/scripts/tcl/**/*"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/foxtrot_quartus_ii90/scripts/tcl/**/*"]
+
+# ================================================================
+# Lint / format helpers
+# ================================================================
+[tool.ruff]
+line-length = 88
+
+[tool.black]
+line-length = 88
